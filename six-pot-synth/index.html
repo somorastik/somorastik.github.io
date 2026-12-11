@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Six-Pot Synth</title>
+  <meta name="description" content="A browser model of the Six-Pot Synth, a small analog synth on a hexagonal PCB: CD4046 oscillator, XL13700 resonant filter, LFO and headphone amp, with six thumbwheels and five slide switches.">
+  <meta name="theme-color" content="#16121c">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="bench" aria-label="Synth board">
+      <svg id="board" viewBox="-58 -54 116 108" role="group" aria-label="Six-Pot Synth board, top view"></svg>
+      <p class="hint" id="hint">Slide <b>POWER</b> to ON (or press the Power button) to start the sound.</p>
+    </section>
+
+    <aside class="panel">
+      <header>
+        <h1>Six-Pot Synth</h1>
+        <p class="sub">Analog hexagon synth, modelled from its schematic</p>
+      </header>
+
+      <button class="power" id="power" type="button" aria-pressed="false">
+        <span class="led" aria-hidden="true"></span><span class="lbl">Power</span>
+      </button>
+
+      <div class="scope-box">
+        <canvas id="scope" width="640" height="220" aria-label="Oscilloscope of the headphone output"></canvas>
+        <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+        <span class="clip" id="clip">CLIP</span>
+      </div>
+
+      <dl class="read" aria-live="off">
+        <div><dt>VCO</dt><dd id="r-vco">–</dd></div>
+        <div><dt>Cutoff</dt><dd id="r-fc">–</dd></div>
+        <div><dt>Peak</dt><dd id="r-res">–</dd></div>
+        <div><dt>LFO</dt><dd id="r-lfo">–</dd></div>
+      </dl>
+
+      <div class="controls-list" id="list"></div>
+
+      <details class="about">
+        <summary>About this model</summary>
+        <p>The Six-Pot Synth is a hand-held analog synth: a CD4046 square-wave oscillator, an XL13700 two-pole state-variable
+          filter with low-pass and band-pass outputs, an LM358 triangle LFO that moves pitch and cutoff, and an NE5532 headphone
+          amp with switchable diode drive. Each knob sits in a corner of the hexagonal board.</p>
+        <p>This page runs the circuit as a per-sample model. Its ranges come from the board's ngspice simulation: PITCH about
+          170 Hz to 3 kHz, CUTOFF about 200 Hz to 7.7 kHz (1.6 kHz on LOW), LFO 0.7 to 11 Hz, and a resonance peak of up to 20 dB.
+          The pots load their dividers as on the board, so the knobs aren't evenly spread.</p>
+        <p>The hardware hasn't been built yet, so this is how the simulation says it should sound. Like the board, RESONANCE works
+          best when an odd harmonic of the note sits on the filter peak: move PITCH with RESONANCE up to find it. With RESONANCE
+          high, VOLUME above about 60 % can clip the headphone amp, just as the real one is expected to.</p>
+      </details>
+
+      <p class="keys">Drag a wheel up or down, scroll it, or focus it and use the arrow keys. Shift for fine steps,
+        double-click to reset. Click a slide switch to move it.</p>
+    </aside>
+  </main>
+  <script src="synth-worklet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
