@@ -11,7 +11,10 @@
  *            mixed with LFO_MOD by R12 33k and R14 100k. Solved as the real two-node network.
  *   VCF      XL13700 two-integrator state-variable filter. Cutoff = 850 Hz/V * (VCF_CV - 1.235 V), fitted to
  *            200 Hz / 1416 Hz / 7.6 kHz at CUTOFF 0 / 50 / 100 % (FULL) and 1.6 kHz at 100 % LOW.
- *            RESONANCE peak 0/10/15/18/20 dB at 0/25/50/75/100 %. The OTAs saturate like tanh, and the
+ *            RESONANCE follows the small-signal peak simulated at every 10 % (CUTOFF 50 %), for two circuits:
+ *              Rev A:    RV5 + R21 6.8k into the '-' input (R19 100R, R20 10k): 0 to 19.8 dB, most of it in the first 30 %.
+ *              Even:     R19 330R, R20 33k, R21 22k, plus R52 68k from BP to the '+' input: 0 to 17.7 dB at
+ *                        1.3-2.3 dB per 10 %. Proposed, not on the board yet. The OTAs saturate like tanh, and the
  *            buffers limit near ±2.7 V around VREF (LP can't fall below about 3.2 V).
  *   AMP      LP/BP select, C16, R27 47k into VOLUME (R28 10k across it), NE5532 clean gain 16. DRIVE swaps
  *            R45 for the BAV99 diode strings: gain 23, clipping near 0.95 V. AMP_OUT clips about ±4.1 V.
@@ -23,7 +26,17 @@
 const VA = 11.83, VREF = 5.91;
 const LFO_SWING = 2.34;
 const RATE_PTS = [[0, 0.73], [0.2, 1.56], [0.5, 2.76], [0.8, 5.26], [1, 10.91]];
-const RES_PTS = [[0, 0], [0.25, 10], [0.5, 15], [0.75, 18], [1, 20]];
+// RESONANCE peak in dB at 0, 10 ... 100 %, from ngspice on the Rev A netlist and on the proposed change.
+const RES_REVA = [0, 4.8, 8.6, 11.1, 13.0, 14.6, 16.0, 17.1, 18.1, 19.0, 19.8];
+const RES_EVEN = [0, 2.0, 4.4, 6.5, 8.4, 10.1, 11.7, 13.2, 14.8, 16.3, 17.7];
+const RES_PTS = RES_EVEN.map((db, i) => [i / 10, db]);
+const RES_PTS_REVA = RES_REVA.map((db, i) => [i / 10, db]);
+const resPeakDb = (x, revA) => interp(revA ? RES_PTS_REVA : RES_PTS, x, false);
+// Q of a two-pole low-pass whose peak is `db` above its DC gain (0 dB means Q 0.707, no peak).
+function qFromPeakDb(db) {
+  const p2 = Math.pow(10, db / 10);
+  return db <= 0 ? Math.SQRT1_2 : Math.sqrt((p2 + Math.sqrt(p2 * p2 - p2)) / 2);
+}
 
 function interp(pts, x, logY) {
   x = Math.min(1, Math.max(0, x));
@@ -55,7 +68,7 @@ const cutoffHz = (cv) => Math.max(20, 850 * (cv - 1.235));
 const vcoHz = (vin, octDown) => (octDown ? 10.03 / 20.03 : 1) * (99.7 + 3021 * Math.max(0, vin) / VA);
 
 const DEFAULTS = { pitch: 0.5, cutoff: 0.5, res: 0, rate: 0.5, depth: 0, volume: 0.5,
-                   power: 1, bp: 0, drive: 0, low: 0, octDown: 0 };
+                   power: 1, bp: 0, drive: 0, low: 0, octDown: 0, resRevA: 0 };
 
 class SixPotCore {
   constructor(sampleRate) {
@@ -112,14 +125,13 @@ class SixPotCore {
 
       // VCF control
       const fc = Math.min(cutoffHz(cutoffCV(s.cutoff, p.low, mod)), fs * 0.45);
-      const resDb = interp(RES_PTS, s.res, false);
-      const q = Math.max(Math.SQRT1_2, Math.pow(10, resDb / 20));
+      const q = qFromPeakDb(resPeakDb(s.res, p.resRevA));
       const g = Math.tan(Math.PI * fc / fsOS);
       const k = 1 / q;
 
-      // C16-style coupling isn't needed on the input: C13 already centres the square. Input gain into the
-      // filter: R17 150k against the 100 Ω input divider, with LP fed back 100:1, so LP's DC gain is about 1/15; scaled to the simulated level (85 mV peak at the earpiece, 50 % VOLUME).
-      const x = sq / 10.5;
+      // Input gain into the filter: R17 150k against R18 100R, with LP fed back 100:1 (R20 : R19), so LP's DC gain is
+      // 1/15. With it, levels match ngspice's resonance_walk renders within about 1 dB for both RESONANCE circuits.
+      const x = sq / 15;
       let s1 = this.s1, s2 = this.s2, lpO = 0, bpO = 0;   // integrator states (trapezoidal)
       const S = 5.2;                         // OTA tanh knee referred to the output (2 Vt across 100 Ω : 10k)
       for (let o = 0; o < OS; o++) {
@@ -194,5 +206,5 @@ if (typeof registerProcessor === 'function') {
   }
   registerProcessor('six-pot-synth', SixPotProcessor);
 } else if (typeof module === 'object') {
-  module.exports = { SixPotCore, pitchVolts, cutoffCV, cutoffHz, vcoHz, interp, RATE_PTS, RES_PTS };
+  module.exports = { SixPotCore, pitchVolts, cutoffCV, cutoffHz, vcoHz, interp, RATE_PTS, RES_PTS, resPeakDb, qFromPeakDb };
 }

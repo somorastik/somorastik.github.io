@@ -8,7 +8,7 @@
 
   /* ---------- state ---------- */
   const DEF = { pitch: 0.5, cutoff: 0.5, res: 0.25, rate: 0.5, depth: 0.2, volume: 0.4,
-                power: 0, bp: 0, drive: 0, low: 0, octDown: 0 };
+                power: 0, bp: 0, drive: 0, low: 0, octDown: 0, resRevA: 0 };
   const KEY = 'six-pot-synth.v1';
   const state = Object.assign({}, DEF);
   try {
@@ -149,7 +149,7 @@
     switch (id) {
       case 'pitch': return fmtHz(vcoHz(pitchVolts(v), state.octDown));
       case 'cutoff': return fmtHz(cutoffHz(cutoffCV(v, state.low, 5.91)));
-      case 'res': return '+' + interp(RES_PTS, v, false).toFixed(0) + ' dB';
+      case 'res': return '+' + resPeakDb(v, state.resRevA).toFixed(1) + ' dB';
       case 'rate': return interp(RATE_PTS, v, true).toFixed(2) + ' Hz';
       default: return Math.round(v * 100) + ' %';
     }
@@ -269,6 +269,11 @@
     ledRed.setAttribute('opacity', on ? 0.95 : 0);
   }
 
+  /* ---------- RESONANCE circuit: the proposed even curve or Rev A as built ---------- */
+  const variantInputs = document.querySelectorAll('input[name="resvar"]');
+  function drawVariant() { variantInputs.forEach((i) => { i.checked = Number(i.value) === state.resRevA; }); }
+  variantInputs.forEach((i) => i.addEventListener('change', () => { if (i.checked) setParam('resRevA', Number(i.value)); }));
+
   /* ---------- params ---------- */
   function setParam(k, v) {
     v = Math.min(1, Math.max(0, +v));
@@ -277,6 +282,7 @@
     if (k in POTS) drawWheel(k); else drawSwitch(k);
     if (k === 'octDown') drawWheel('pitch');
     if (k === 'low') drawWheel('cutoff');
+    if (k === 'resRevA') { drawWheel('res'); drawVariant(); }
     drawPanel();
     if (node) node.port.postMessage({ set: { [k]: v } });
     if (k === 'power') powerChanged();
@@ -377,6 +383,6 @@
   /* ---------- go ---------- */
   for (const id in POTS) drawWheel(id);
   for (const s of SWITCHES) drawSwitch(s.param);
-  drawPanel(); grid();
+  drawPanel(); drawVariant(); grid();
   window.addEventListener('pagehide', () => { if (ctx) ctx.close(); });
 })();
