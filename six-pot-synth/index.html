@@ -39,15 +39,25 @@
         <div><dt>LFO</dt><dd id="r-lfo">–</dd></div>
       </dl>
 
+      <fieldset class="variant">
+        <legend>RESONANCE circuit</legend>
+        <label><input type="radio" name="resvar" value="0"> <span><b>Even</b> (proposed)</span></label>
+        <label><input type="radio" name="resvar" value="1"> <span><b>Rev A</b> (as built)</span></label>
+      </fieldset>
+
       <div class="controls-list" id="list"></div>
 
       <details class="about">
         <summary>About this model</summary>
+        <p><b>RESONANCE circuit.</b> On Rev A most of the RESONANCE knob's effect comes in its first third. The proposed change
+          (R19 330 Ω, R20 33k, R21 22k and a new 68k from BP to the filter's + input) keeps the same 100k linear pot but spreads
+          the peak evenly, about 2 dB per tenth of a turn, up to 17.7 dB. Both curves come from ngspice runs of the board's netlist.
+          The proposal hasn't been built.</p>
         <p>The Six-Pot Synth is a hand-held analog synth: a CD4046 square-wave oscillator, an XL13700 two-pole state-variable
           filter with low-pass and band-pass outputs, an LM358 triangle LFO that moves pitch and cutoff, and an NE5532 headphone
           amp with switchable diode drive. Each knob sits in a corner of the hexagonal board.</p>
         <p>This page runs the circuit as a per-sample model. Its ranges come from the board's ngspice simulation: PITCH about
-          170 Hz to 3 kHz, CUTOFF about 200 Hz to 7.7 kHz (1.6 kHz on LOW), LFO 0.7 to 11 Hz, and a resonance peak of up to 20 dB.
+          170 Hz to 3 kHz, CUTOFF about 200 Hz to 7.7 kHz (1.6 kHz on LOW), LFO 0.7 to 11 Hz, and a resonance peak of up to 18-20 dB.
           The pots load their dividers as on the board, so the knobs aren't evenly spread.</p>
         <p>The hardware hasn't been built yet, so this is how the simulation says it should sound. Like the board, RESONANCE works
           best when an odd harmonic of the note sits on the filter peak: move PITCH with RESONANCE up to find it. With RESONANCE
