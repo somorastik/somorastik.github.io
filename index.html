@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>somorastik</title>
-<meta name="description" content="Browser instruments and projects: the LubkaM1 drum synth, a six-pad granular sampler, the Squelchbox acid groovebox, the Six-Pot Synth analog synth model, the Disclosure alien sound synthesizer, Great Chess and a Playwright testing demo.">
+<meta name="description" content="Browser instruments and projects: the LubkaM1 drum synth, a six-pad granular sampler, the Squelchbox acid groovebox, the Six-Pot Synth analog synth model, the Disclosure alien sound synthesizer, the cool-whip-clone pad synth, Great Chess and a Playwright testing demo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f2a37'/%3E%3Crect x='7' y='15' width='4' height='10' rx='1' fill='%23f2b134'/%3E%3Crect x='14' y='8' width='4' height='17' rx='1' fill='%23e8edf2'/%3E%3Crect x='21' y='12' width='4' height='13' rx='1' fill='%23f2b134'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -166,6 +166,10 @@ iframe { width: 100%; height: 100%; border: 0; display: block; background: var(-
       short: 'Alien sound synthesis',
       desc: 'An experimental synthesizer for unfamiliar sounds: three phase-modulated oscillators with feedback, ring modulation, hard sync and a subharmonic, patched by dragging cables and pushed around with an XY pad and a Mutate button. It runs the same fixed-point Rust core as its ESP32-C3 build, as WebAssembly.',
       icon: '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="14" cy="14" r="10"/><path d="M5 14c2-5 3.6-5 5.4 0s3.4 5 5.4 0 3.4-5 5.4 0"/></g><circle cx="14" cy="14" r="1.6" fill="currentColor"/>' },
+    { id: 'cool-whip-clone', group: 'instruments', name: 'cool-whip-clone', kind: 'Instrument · pad synth',
+      short: 'Two-layer pad synth',
+      desc: 'A pad synth with two layers: Texture (string ensemble, wavetable or FM, each with the same few knobs) and Lines (two saw or pulse oscillators for bass, leads or a second layer). With a string ensemble, a phaser, 14 multi-effects, a shimmer reverb, an arpeggiator and a 32-step sequencer.',
+      icon: '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 17c3-7 5-7 8 0s5 7 8 0 3.5-5 4-3"/><path d="M4 9h20" stroke-dasharray="4 3"/></g>' },
     { id: 'great-chess', group: 'projects', name: 'Great Chess', kind: 'Game · Tamerlane chess',
       short: "Timur's chess",
       desc: "Tamerlane's chess on the 11 × 10 board with citadels, played against the computer in 2D or 3D, with a tutorial and the full rules.",
