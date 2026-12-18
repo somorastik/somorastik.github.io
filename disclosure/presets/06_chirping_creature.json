@@ -1,0 +1,9 @@
+{
+  "name": "Chirping creature",
+  "category": "Biological",
+  "description": "High carrier whose pitch falls four octaves while deep PM from a 0.71x modulator keeps it vocal.",
+  "engine": "oscillatory",
+  "seconds": 6,
+  "params": { "o2_ratio": 0.71, "pm_2_1": 1.4, "o3_ratio": 5.0, "pm_3_2": 0.2, "master": 0.85 },
+  "ramps": { "pitch": [1600, 100] }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Subharmonic drone",
+  "category": "Cosmic",
+  "description": "Triangle carrier with a near-unison 1.003 partner (slow beating), 1/4 subharmonic, PM blooming from nothing.",
+  "engine": "oscillatory",
+  "seconds": 14,
+  "params": { "pitch": 65, "o1_wave": 1, "o2_ratio": 1.003, "o2_level": 0.6, "o3_ratio": 0.501, "sub_level": 0.5, "sub_div": 4, "master": 0.7 },
+  "ramps": { "pm_3_2": [0.0, 1.2], "pm_2_1": [0.0, 0.5] }
+}
