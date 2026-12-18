@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>cool-whip-clone</title>
+  <meta name="description" content="A two-layer pad synth in the browser: string, wavetable and FM textures, a dual-oscillator lines layer, ensemble, multi-effects, shimmer reverb, arpeggiator and step sequencer.">
+  <meta name="theme-color" content="#f3ece0">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>cool-whip-clone</h1>
+      <p>pad synth · texture + lines</p>
+    </div>
+    <button id="power" class="power" type="button" aria-pressed="false"><span class="led" aria-hidden="true"></span>Start audio</button>
+    <div class="presets">
+      <button type="button" id="prev" aria-label="Previous preset">‹</button>
+      <select id="preset" aria-label="Preset"></select>
+      <button type="button" id="next" aria-label="Next preset">›</button>
+      <button type="button" id="save">Save</button>
+      <button type="button" id="del">Delete</button>
+      <button type="button" id="export">Export</button>
+      <label class="btn" for="import">Import<input type="file" id="import" accept=".json,application/json" hidden></label>
+    </div>
+    <canvas id="scope" width="360" height="64" aria-label="Output waveform"></canvas>
+    <div class="status"><span id="midi">MIDI: off</span><span id="voices"></span></div>
+  </header>
+
+  <main class="rack">
+    <!-- TEXTURE -->
+    <section class="panel texture" aria-labelledby="h-tex">
+      <h2 id="h-tex">Texture</h2>
+      <div class="types" id="types"></div>
+      <div class="row big">
+        <div data-k="tVar"></div>
+        <div data-k="tAnimDepth"></div>
+        <div data-k="tVib"></div>
+        <div data-k="tPhaser" data-kinds="str"></div>
+        <div data-k="tEnsDepth"></div>
+        <div data-k="tLevel"></div>
+      </div>
+      <div class="row">
+        <div class="field"><span>Ensemble</span><div data-c="tEnsType"></div></div>
+      </div>
+      <div class="env">
+        <div class="envtabs" id="envtabs" role="tablist" aria-label="Envelope"></div>
+        <div class="row" id="envknobs"></div>
+      </div>
+      <details class="menu">
+        <summary>Mods &amp; details</summary>
+        <div class="row">
+          <div data-k="tAnimRate"></div>
+          <div data-k="tVibRate"></div>
+          <div data-k="tOct"></div>
+          <div data-k="tFmFb" data-kinds="fm"></div>
+          <div data-k="tCut" data-kinds="wt"></div>
+          <div data-k="tRes" data-kinds="wt"></div>
+          <div data-k="tLfoRate" data-kinds="wt"></div>
+          <div data-k="tLfoDepth" data-kinds="wt"></div>
+        </div>
+        <div class="row">
+          <div class="field"><span>Vibrato depth from</span><div data-c="tVibSrc"></div></div>
+          <div class="field" data-kinds="wt"><span>Filter LFO shape</span><div data-c="tLfoShape"></div></div>
+          <div class="field" data-kinds="wt"><span>Filter LFO depth from</span><div data-c="tLfoSrc"></div></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- LINES -->
+    <section class="panel lines" aria-labelledby="h-lines">
+      <h2 id="h-lines">Lines</h2>
+      <div class="row">
+        <div class="field"><span>Oscillators</span><div data-c="lWave"></div></div>
+        <div class="field"><span>Envelope</span><div data-c="lEnvMode"></div></div>
+      </div>
+      <div class="row big">
+        <div data-k="lShape"></div>
+        <div data-k="lDetune"></div>
+        <div data-k="lAtk"></div>
+        <div data-k="lDec"></div>
+        <div data-k="lLevel"></div>
+      </div>
+      <div class="row">
+        <div data-k="lPwm"></div>
+        <div data-k="lTrem"></div>
+        <div data-k="lVib"></div>
+      </div>
+      <details class="menu">
+        <summary>Details</summary>
+        <div class="row">
+          <div data-k="lTone"></div>
+          <div data-k="lRes"></div>
+          <div data-k="lGlide"></div>
+          <div data-k="lOct"></div>
+        </div>
+        <div class="row">
+          <div class="field"><span>Voice mode</span><div data-c="lMode"></div></div>
+          <div class="field"><span>Vibrato depth from</span><div data-c="lVibSrc"></div></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- EFFECTS -->
+    <section class="panel fx" aria-labelledby="h-fx">
+      <h2 id="h-fx">Effects</h2>
+      <div class="row">
+        <div class="field"><span>Multi effect</span><div data-s="fxType"></div></div>
+        <div class="field"><span>Routing</span><div data-c="fxRouting"></div></div>
+      </div>
+      <div class="row">
+        <div data-k="fxMix"></div>
+        <div data-k="fxFb"></div>
+        <div data-k="fxP1"></div>
+        <div data-k="fxP2"></div>
+      </div>
+      <h3>Reverb</h3>
+      <div class="row">
+        <div data-k="rvMix"></div>
+        <div data-k="rvDecay"></div>
+        <div data-k="rvShimmer"></div>
+        <div data-k="rvMod"></div>
+      </div>
+      <div class="row">
+        <div class="field"><span>Shimmer pitch</span><div data-s="rvPitch"></div></div>
+        <div class="field"><span>Pitch 2</span><div data-s="rvPitch2"></div></div>
+        <div data-k="rvColor"></div>
+        <div data-k="rvTone"></div>
+      </div>
+      <h3>Sends</h3>
+      <div class="row">
+        <div data-k="tSendFx"></div>
+        <div data-k="tSendRv"></div>
+        <div data-k="lSendFx"></div>
+        <div data-k="lSendRv"></div>
+      </div>
+    </section>
+
+    <!-- PLAY -->
+    <section class="panel play" aria-labelledby="h-play">
+      <h2 id="h-play">Play</h2>
+      <div class="row">
+        <div class="field"><span>Keyboard</span><div data-c="kbMode"></div></div>
+        <button type="button" id="setsplit" class="small">Set split: tap a key</button>
+      </div>
+      <div class="row">
+        <div data-k="splitNote"></div>
+        <div data-k="flavor"></div>
+        <div data-k="bpm"></div>
+        <div data-k="master"></div>
+      </div>
+      <h3>Arp / sequencer</h3>
+      <div class="row">
+        <div class="field"><span>Mode</span><div data-c="asMode"></div></div>
+        <div class="field"><span>Plays</span><div data-c="asTarget"></div></div>
+      </div>
+      <div class="row">
+        <div class="field"><span>Rate</span><div data-s="asRate"></div></div>
+        <div data-k="asGate"></div>
+        <div data-k="asSwing"></div>
+        <div data-k="asPattern"></div>
+        <div class="pattern" id="pattern" aria-hidden="true"></div>
+      </div>
+      <div class="row" data-as="1">
+        <div class="field"><span>Direction</span><div data-s="arpDir"></div></div>
+        <div data-k="arpOct"></div>
+      </div>
+      <div data-as="2">
+        <div class="row">
+          <div class="field"><span>Direction</span><div data-s="seqDir"></div></div>
+          <div class="field"><span>Scale</span><div data-s="seqScale"></div></div>
+          <div data-k="seqLen"></div>
+        </div>
+        <div class="steps" id="steps" role="grid" aria-label="Sequencer steps"></div>
+        <div class="row stepedit">
+          <span id="stepinfo">Step 1</span>
+          <button type="button" id="sdown" aria-label="Step pitch down">−</button>
+          <button type="button" id="sup" aria-label="Step pitch up">+</button>
+          <button type="button" id="srest">Rest</button>
+          <label class="vel">Vel <input type="range" id="svel" min="0.05" max="1" step="0.05"></label>
+          <button type="button" id="srec" aria-pressed="false">● Rec</button>
+          <button type="button" id="sclear">Clear</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kbd">
+    <div class="wheels">
+      <label>Bend<input type="range" id="pb" min="-1" max="1" step="0.01" value="0" orient="vertical"></label>
+      <label>Mod<input type="range" id="mw" min="0" max="1" step="0.01" value="0" orient="vertical"></label>
+    </div>
+    <div class="keys" id="keys" aria-label="On-screen keyboard"></div>
+    <div class="oct">
+      <button type="button" id="octdn" aria-label="Octave down">−</button>
+      <span id="octlbl">C3</span>
+      <button type="button" id="octup" aria-label="Octave up">+</button>
+    </div>
+  </footer>
+  <p class="help">Computer keys: <kbd>A</kbd>–<kbd>;</kbd> play, <kbd>W E T Y U O P</kbd> sharps, <kbd>Z</kbd>/<kbd>X</kbd> octave. Drag knobs up/down (Shift = fine), double-click to reset, right-click to MIDI-learn a CC. Mod wheel = CC1, sustain = CC64.</p>
+
+  <script src="app.js"></script>
+</body>
+</html>
