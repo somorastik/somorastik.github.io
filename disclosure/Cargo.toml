@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["crates/disclosure-core", "crates/disclosure-desktop", "crates/disclosure-wasm"]
+
+[profile.release]
+opt-level = 3
+
+# Small, fast WebAssembly for the web synth.
+[profile.wasm]
+inherits = "release"
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

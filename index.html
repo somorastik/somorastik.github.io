@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>somorastik</title>
-<meta name="description" content="Browser instruments and projects: the LubkaM1 drum synth, a six-pad granular sampler, the Squelchbox acid groovebox, the Six-Pot Synth analog synth model, Great Chess and a Playwright testing demo.">
+<meta name="description" content="Browser instruments and projects: the LubkaM1 drum synth, a six-pad granular sampler, the Squelchbox acid groovebox, the Six-Pot Synth analog synth model, the Disclosure alien sound synthesizer, Great Chess and a Playwright testing demo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f2a37'/%3E%3Crect x='7' y='15' width='4' height='10' rx='1' fill='%23f2b134'/%3E%3Crect x='14' y='8' width='4' height='17' rx='1' fill='%23e8edf2'/%3E%3Crect x='21' y='12' width='4' height='13' rx='1' fill='%23f2b134'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,6 +162,10 @@ iframe { width: 100%; height: 100%; border: 0; display: block; background: var(-
       short: 'Hexagon analog synth',
       desc: 'A browser model of a small analog synth on a hexagonal board: square-wave oscillator, resonant LP/BP filter, LFO and a headphone amp with diode drive, played with six thumbwheels and five slide switches. Modelled from its schematic and circuit simulation.',
       icon: '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 14 8.75 4.9h10.5L24.5 14l-5.25 9.1H8.75z"/><circle cx="14" cy="14" r="1.6"/></g><g fill="currentColor"><circle cx="9.6" cy="6.5" r="1.5"/><circle cx="18.4" cy="6.5" r="1.5"/><circle cx="22.4" cy="14" r="1.5"/><circle cx="18.4" cy="21.5" r="1.5"/><circle cx="9.6" cy="21.5" r="1.5"/><circle cx="5.6" cy="14" r="1.5"/></g>' },
+    { id: 'disclosure', group: 'instruments', name: 'Disclosure', kind: 'Instrument · alien sound synth',
+      short: 'Alien sound synthesis',
+      desc: 'An experimental synthesizer for unfamiliar sounds: three phase-modulated oscillators with feedback, ring modulation, hard sync and a subharmonic, patched by dragging cables and pushed around with an XY pad and a Mutate button. It runs the same fixed-point Rust core as its ESP32-C3 build, as WebAssembly.',
+      icon: '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="14" cy="14" r="10"/><path d="M5 14c2-5 3.6-5 5.4 0s3.4 5 5.4 0 3.4-5 5.4 0"/></g><circle cx="14" cy="14" r="1.6" fill="currentColor"/>' },
     { id: 'great-chess', group: 'projects', name: 'Great Chess', kind: 'Game · Tamerlane chess',
       short: "Timur's chess",
       desc: "Tamerlane's chess on the 11 × 10 board with citadels, played against the computer in 2D or 3D, with a tutorial and the full rules.",
