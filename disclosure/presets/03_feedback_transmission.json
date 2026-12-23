@@ -1,9 +1,0 @@
-{
-  "name": "Feedback transmission",
-  "category": "Electromagnetic",
-  "description": "Osc 3 self-feedback rises from clean to noise-like and is phase-modulated into a square carrier.",
-  "engine": "oscillatory",
-  "seconds": 10,
-  "params": { "pitch": 220, "o1_wave": 3, "o3_ratio": 3.01, "o3_level": 0.3, "pm_3_1": 0.6, "master": 0.8 },
-  "ramps": { "fb_3": [0.0, 1.0] }
-}

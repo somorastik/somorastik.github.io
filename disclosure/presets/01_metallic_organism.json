@@ -1,9 +1,0 @@
-{
-  "name": "Metallic organism",
-  "category": "Biological",
-  "description": "Inharmonic 1 : 1.414 : 2.76 stack; the PM depth breathes in and out.",
-  "engine": "oscillatory",
-  "seconds": 8,
-  "params": { "pitch": 98, "o2_ratio": 1.414, "o3_ratio": 2.76, "o2_level": 0.25, "pm_3_2": 0.4, "ring": 0.3, "master": 0.9 },
-  "ramps": { "pm_2_1": [0.05, 1.6] }
-}
