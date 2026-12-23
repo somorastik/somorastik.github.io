@@ -1,37 +1,46 @@
 # cool-whip-clone
 
-A two-layer pad synth in the browser, built from a video walkthrough of a commercial string-and-ensemble pad synth (the transcript it was built from is kept out of the repo).
+A two-layer pad synth in the browser, built to the owner's manual for the instrument (the feature checklist is in `SPEC.md`; hardware and panel definitions for a later build are in `HARDWARE.md`).
 Plain HTML/JS. All sound is made in one AudioWorklet (`synth-worklet.js`), with no libraries or samples.
 
-## Layers
+## Layout
 
-**Texture**: 16 types in three families. Each family has the same few controls: Variation, Animate (an LFO on Variation), Vibrato, Ensemble and Level.
-- *String* (Strings, Strings 4'): divide-down style, up to 48 voices. Variation crossfades violin → viola → cello → brass → organ → choir. No filter. Has its own one-knob **Phaser**.
-- *Wave* (Analog, Vocal, Sync, PWM, Harmonic, Glass, Fold, Digital): band-limited 8-frame wavetables scanned by Variation. 12 voices. Three envelopes (amp, wave, filter). A hidden filter (with its own LFO) sits under *Mods & details*: cutoff 0–70 sweeps it, and above 70 it is open and adds drive.
-- *FM* (Bell, E.Piano, Brass, Bass, Organ, Metal): fixed 4-operator algorithms with feedback. 12 voices. Variation adds index and inharmonicity. Two envelopes (amp, mod depth).
+The page follows the signal flow: **Texture | Lines | Effects** side by side, then a play strip (keys mode, Play button, arp/seq), the sequencer editor and the keyboard. Settings, per-engine Details and the preset browser open as sheets.
 
-**Lines**: two saw or pulse oscillators, 8 voices.
-- Shape sweeps from a sub-octave, through the base octave, into a timbre morph (or pulse width).
-- Detune goes up to 30 cents, then steps through +12 / +7 / +19 / +24 intervals.
-- PWM, stereo tremolo and vibrato.
-- AD or ASR envelope, which also drives a fixed resonant filter.
-- Poly, mono or legato modes, with glide.
+- Knobs: drag up/down (200 px = full range, Shift for fine), scroll wheel, arrow keys, double-click to reset, click the value (or press Enter) to type one.
+- Second functions are small knobs next to the main one, never hidden behind a shift key.
+- Controls that don't apply to the current type are dimmed, not removed, so nothing jumps around.
+- The line at the bottom explains whatever control is under the pointer.
+- Light theme by default; dark or automatic in Settings. Narrow screens get one column.
+
+## Texture
+
+24 types in three families. The family badge and the envelope title show what the knobs do.
+- *Strings* (Strings, Strings 4'): divide-down style. Variation morphs violin → viola → cello → brass → organ → choir. Depth is a one-knob phaser; Pitch is Base / Both / 8va.
+- *Wavetable* (13 tables: Poly Saw, Analog, Vocal, Sync, PWM, Harmonic, Glass, Fold, Digital, Reed, Bright, Air, Vibes): Variation sets the start position, Depth the wave-envelope amount. Amp, wave and filter envelopes; a filter with its own LFO in Mods (0.70 = open, higher saturates).
+- *FM* (Bell, E.Piano, Brass, Bass, Organ, Metal, Clav, Marimba, Soft Pad): Variation sets the FM amount, Depth the mod-envelope amount, plus feedback.
+- Animate (an LFO on Variation) with speed, wave and source; vibrato with source; ensemble (strings, chorus or both); volume and pan.
+
+## Lines
+
+Two saw or pulse oscillators, 8 voices: Shape, Detune (cents, then octave/fifth intervals), PWM, stereo tremolo, vibrato; Trigger or Sustain envelope; octave; poly, mono or legato; glide Off / On / Legato.
 
 ## Effects
 
-- **Ensemble** on Texture: strings + chorus, strings, or chorus.
-- **Multi-effect** slot with 14 effects: chorus, flanger, phaser, delay, ping-pong, tape delay, drive, fuzz, crusher, tremolo, auto-pan, ring mod, auto-wah and resonator. Each has Mix, Feedback and two more parameters.
-- **Shimmer reverb**: an 8-line FDN with decay, shimmer amount, two shimmer pitches, colour, tone and modulation.
-- Series or parallel routing, with per-layer sends.
+- **FX1**: 14 effects (chorus, flanger and phaser ×3, tremolo, drive with five curves, three delays). Four controls labelled per effect: Amount, Control, Control 2, Amount 2.
+- **FX2**: shimmer (−12…+12 st, Free or Steps, a second pitch, Single / Mirror / Double) and reverb (amount, decay, colour, damping, pitch mod).
+- Each engine goes to FX1, FX2 or Direct; FX1 and FX2 run in series or parallel.
 
 ## Play
 
-- **Keyboard modes**: Layer, Split (tap a key to set the split point; Lines plays below it) or Multi-ch (MIDI ch 1 = Texture, ch 2 = Lines).
-- **Flavor**: a small random spread of pitch, wave position and pan on each note.
-- **Arpeggiator**: direction, octaves, rate, gate, swing and 16 rhythm patterns.
-- **Sequencer**: 32 steps, monophonic. The last key you hold transposes it. Record by playing, set a scale, choose a direction, and edit steps (scroll a step to change its pitch, double-click it for a rest). It shares rate, gate, swing and the patterns with the arpeggiator.
-- Both play Texture, Lines or both. Like the original, neither latches: they run only while you hold keys.
-- **MIDI**: Web MIDI input, with mod wheel (CC1), sustain (CC64), aftertouch and pitch bend. Right-click a knob to MIDI-learn a CC.
-- **Presets**: 16 factory presets. Your own presets are saved in the browser and can be exported or imported as JSON.
+- Layer or Split (tap a key to set the split; Texture plays below it). Per-engine key range, transpose, bend range, velocity sensitivity, and controller on/off switches in Details.
+- Play button: hold to sound a chosen note on All, Texture or Lines; "Octs" steps through octaves.
+- **Arpeggiator**: 8 directions, 1–4 octaves, dotted and triplet steps, gate, swing 25–95, 16 patterns, reset after N steps.
+- **Sequencer**: 32 steps with pitch and velocity lanes (drag to paint), step record, 6 directions including one-shot, reset mode, 11 scales and a root.
+- Neither latches: they run while keys are held.
+- **MIDI**: channel per engine, mod wheel, sustain, aftertouch, pitch bend, program change, external clock, MPE, CC learn (Learn button or right-click) with a mappings list, a monitor, and MIDI out of the arp/seq notes.
+- **Presets**: 24 factory presets in categories, search, favourites, save to a slot with a name and category, copy/paste, delete, Init, export and import as JSON. Older saved presets are converted on load.
+
+Computer keys: A W S E D F T G Y H U J K O L P play notes, Z / X change octave.
 
 Run it locally with `python3 -m http.server` in this folder and open http://localhost:8000. A worklet needs http, not `file://`.

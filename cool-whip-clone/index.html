@@ -4,193 +4,233 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>cool-whip-clone</title>
-  <meta name="description" content="A two-layer pad synth in the browser: string, wavetable and FM textures, a dual-oscillator lines layer, ensemble, multi-effects, shimmer reverb, arpeggiator and step sequencer.">
+  <meta name="description" content="A two-layer pad synth in the browser: 24 string, wavetable and FM textures, a dual-oscillator lines layer, ensemble, 14 effects, shimmer reverb, arpeggiator and 32-step sequencer.">
   <meta name="theme-color" content="#f3ece0">
   <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="app.css">
 </head>
 <body>
   <header class="top">
-    <div class="brand">
-      <h1>cool-whip-clone</h1>
-      <p>pad synth · texture + lines</p>
-    </div>
-    <button id="power" class="power" type="button" aria-pressed="false"><span class="led" aria-hidden="true"></span>Start audio</button>
-    <div class="presets">
-      <button type="button" id="prev" aria-label="Previous preset">‹</button>
-      <select id="preset" aria-label="Preset"></select>
-      <button type="button" id="next" aria-label="Next preset">›</button>
+    <div class="brand"><h1>cool-whip-clone</h1><p>pad synth · texture + lines</p></div>
+    <button id="power" class="power" type="button" aria-pressed="false"><span class="led" aria-hidden="true"></span><span class="t">Start audio</span></button>
+
+    <div class="presets" role="group" aria-label="Presets">
+      <button type="button" id="prev" class="icon" aria-label="Previous preset">‹</button>
+      <button type="button" id="pname" class="pname" aria-haspopup="dialog" aria-label="Browse presets"><span class="num" id="pnum"></span><span id="ptitle">Init</span><span class="dirty" id="pdirty" title="Edited, not saved" hidden>✱</span></button>
+      <button type="button" id="next" class="icon" aria-label="Next preset">›</button>
+      <span class="cat" id="pcat"></span>
+      <button type="button" id="pfav" class="icon" aria-pressed="false" aria-label="Favourite">☆</button>
       <button type="button" id="save">Save</button>
-      <button type="button" id="del">Delete</button>
-      <button type="button" id="export">Export</button>
-      <label class="btn" for="import">Import<input type="file" id="import" accept=".json,application/json" hidden></label>
+      <button type="button" id="init">Init</button>
+      <details class="more">
+        <summary aria-label="More preset actions">⋯</summary>
+        <div class="pop">
+          <button type="button" id="copy">Copy sound</button>
+          <button type="button" id="paste" disabled>Paste onto selected user slot</button>
+          <button type="button" id="del">Delete preset…</button>
+          <button type="button" id="delrange">Delete user range…</button>
+          <button type="button" id="export">Export preset</button>
+          <button type="button" id="exportall">Export all user presets</button>
+          <label class="btn" for="import">Import…<input type="file" id="import" accept=".json,application/json" multiple hidden></label>
+        </div>
+      </details>
+    </div>
+
+    <div class="global">
+      <div data-k="flavor"></div>
+      <div class="pair"><div data-k="master"></div><div data-k="pGain" data-mini></div></div>
     </div>
     <canvas id="scope" width="360" height="64" aria-label="Output waveform"></canvas>
-    <div class="status"><span id="midi">MIDI: off</span><span id="voices"></span></div>
+    <div class="tools">
+      <button type="button" id="learn" aria-pressed="false" title="MIDI learn: click a control, then move a knob on your controller">Learn</button>
+      <button type="button" id="panic" title="All notes off">Panic</button>
+      <button type="button" id="settingsBtn" class="icon" aria-label="Settings">⚙</button>
+      <span id="midi" class="status">MIDI: off</span>
+    </div>
   </header>
 
   <main class="rack">
     <!-- TEXTURE -->
     <section class="panel texture" aria-labelledby="h-tex">
-      <h2 id="h-tex">Texture</h2>
-      <div class="types" id="types"></div>
-      <div class="row big">
+      <header class="ph">
+        <h2 id="h-tex">Texture</h2><span class="badge" id="family">Strings</span>
+        <button type="button" class="sm" data-sheet="texDetails">Details</button>
+      </header>
+      <div class="typerow">
+        <div class="seg" id="famseg" role="group" aria-label="Family"></div>
+        <select id="typesel" aria-label="Texture type"></select>
+      </div>
+      <div class="row main">
         <div data-k="tVar"></div>
         <div data-k="tAnimDepth"></div>
-        <div data-k="tVib"></div>
-        <div data-k="tPhaser" data-kinds="str"></div>
-        <div data-k="tEnsDepth"></div>
-        <div data-k="tLevel"></div>
+        <div class="slot" id="depthSlot"><div data-k="tPhaser"></div><div data-k="e2Depth"></div></div>
+        <div class="pair"><div data-k="tEnsDepth"></div><div class="minisel"><span>Type</span><div data-s="tEnsType"></div></div></div>
+        <div class="pair"><div data-k="tLevel"></div><div data-k="tPan" data-mini></div></div>
       </div>
-      <div class="row">
-        <div class="field"><span>Ensemble</span><div data-c="tEnsType"></div></div>
-      </div>
-      <div class="env">
-        <div class="envtabs" id="envtabs" role="tablist" aria-label="Envelope"></div>
-        <div class="row" id="envknobs"></div>
-      </div>
-      <details class="menu">
-        <summary>Mods &amp; details</summary>
-        <div class="row">
-          <div data-k="tAnimRate"></div>
-          <div data-k="tVibRate"></div>
-          <div data-k="tOct"></div>
-          <div data-k="tFmFb" data-kinds="fm"></div>
-          <div data-k="tCut" data-kinds="wt"></div>
-          <div data-k="tRes" data-kinds="wt"></div>
-          <div data-k="tLfoRate" data-kinds="wt"></div>
-          <div data-k="tLfoDepth" data-kinds="wt"></div>
+      <div class="env" id="tenv">
+        <div class="envhead">
+          <h3 id="envtitle">Amp envelope</h3>
+          <div class="envtabs" id="envtabs" role="tablist" aria-label="Envelope"></div>
+          <svg class="curve" id="envcurve" viewBox="0 0 100 32" aria-hidden="true"><path/></svg>
         </div>
-        <div class="row">
-          <div class="field"><span>Vibrato depth from</span><div data-c="tVibSrc"></div></div>
-          <div class="field" data-kinds="wt"><span>Filter LFO shape</span><div data-c="tLfoShape"></div></div>
-          <div class="field" data-kinds="wt"><span>Filter LFO depth from</span><div data-c="tLfoSrc"></div></div>
+        <div class="row" id="envknobs" role="tabpanel" aria-labelledby="envtitle"></div>
+        <div class="row pitchrow">
+          <span class="lab">Pitch</span>
+          <div class="slot" id="pitchSlot"><div data-c="tStrOct"></div><div data-k="tPitch" data-mini></div></div>
+        </div>
+      </div>
+      <details class="drawer" id="tmods">
+        <summary>Mods <span class="changed"></span></summary>
+        <div class="groups">
+          <fieldset><legend>Animate</legend>
+            <div class="row"><div data-k="tAnimRate" data-mini></div><div class="minisel"><span>Wave</span><div data-s="tAnimWave"></div></div><div class="minisel"><span>By</span><div data-s="tAnimSrc"></div></div></div>
+          </fieldset>
+          <fieldset><legend>Vibrato</legend>
+            <div class="row"><div data-k="tVib" data-mini></div><div data-k="tVibRate" data-mini></div><div class="minisel"><span>By</span><div data-s="tVibSrc"></div></div></div>
+          </fieldset>
+          <fieldset data-kinds="wt"><legend>Filter <small>(wavetable only)</small></legend>
+            <div class="row"><div data-k="tCut" data-mini></div><div data-k="tRes" data-mini></div><div data-k="e3Depth" data-mini></div></div>
+            <div class="row"><div data-k="tLfoDepth" data-mini></div><div data-k="tLfoRate" data-mini></div><div class="minisel"><span>Wave</span><div data-s="tLfoShape"></div></div><div class="minisel"><span>By</span><div data-s="tLfoSrc"></div></div></div>
+          </fieldset>
+          <fieldset data-kinds="fm"><legend>FM <small>(FM only)</small></legend>
+            <div class="row"><div data-k="tFmFb" data-mini></div></div>
+          </fieldset>
         </div>
       </details>
     </section>
 
     <!-- LINES -->
     <section class="panel lines" aria-labelledby="h-lines">
-      <h2 id="h-lines">Lines</h2>
-      <div class="row">
-        <div class="field"><span>Oscillators</span><div data-c="lWave"></div></div>
-        <div class="field"><span>Envelope</span><div data-c="lEnvMode"></div></div>
+      <header class="ph">
+        <h2 id="h-lines">Lines</h2><span class="badge">2 osc · 8 voices</span>
+        <button type="button" class="sm" data-sheet="linDetails">Details</button>
+      </header>
+      <div class="typerow">
+        <div data-c="lWave"></div>
+        <div data-c="lMode"></div>
       </div>
-      <div class="row big">
+      <div class="row main">
         <div data-k="lShape"></div>
         <div data-k="lDetune"></div>
-        <div data-k="lAtk"></div>
-        <div data-k="lDec"></div>
-        <div data-k="lLevel"></div>
-      </div>
-      <div class="row">
         <div data-k="lPwm"></div>
         <div data-k="lTrem"></div>
         <div data-k="lVib"></div>
       </div>
-      <details class="menu">
-        <summary>Details</summary>
-        <div class="row">
-          <div data-k="lTone"></div>
-          <div data-k="lRes"></div>
-          <div data-k="lGlide"></div>
-          <div data-k="lOct"></div>
+      <div class="env">
+        <div class="envhead">
+          <h3>Envelope</h3>
+          <div data-c="lEnvMode"></div>
+          <svg class="curve" id="lcurve" viewBox="0 0 100 32" aria-hidden="true"><path/></svg>
         </div>
         <div class="row">
-          <div class="field"><span>Voice mode</span><div data-c="lMode"></div></div>
-          <div class="field"><span>Vibrato depth from</span><div data-c="lVibSrc"></div></div>
+          <div data-k="lAtk"></div><div data-k="lDec"></div>
+          <div class="pitchrow"><span class="lab">Pitch</span><div data-k="lOct" data-mini></div></div>
+        </div>
+      </div>
+      <div class="row main">
+        <div class="pair"><div data-k="lLevel"></div><div data-k="lPan" data-mini></div></div>
+      </div>
+      <details class="drawer" id="lmods">
+        <summary>Filter &amp; vibrato <span class="changed"></span></summary>
+        <div class="groups">
+          <fieldset><legend>Filter</legend><div class="row"><div data-k="lTone" data-mini></div><div data-k="lRes" data-mini></div></div></fieldset>
+          <fieldset><legend>Vibrato</legend><div class="row"><div class="minisel"><span>By</span><div data-s="lVibSrc"></div></div></div></fieldset>
         </div>
       </details>
     </section>
 
     <!-- EFFECTS -->
     <section class="panel fx" aria-labelledby="h-fx">
-      <h2 id="h-fx">Effects</h2>
-      <div class="row">
-        <div class="field"><span>Multi effect</span><div data-s="fxType"></div></div>
-        <div class="field"><span>Routing</span><div data-c="fxRouting"></div></div>
+      <header class="ph"><h2 id="h-fx">Effects</h2></header>
+      <div class="routing">
+        <div class="field"><span>Texture to</span><div data-c="tRoute"></div></div>
+        <div class="field"><span>Lines to</span><div data-c="lRoute"></div></div>
+        <div class="field"><span>FX1 → FX2</span><div data-c="fxRouting"></div></div>
       </div>
-      <div class="row">
-        <div data-k="fxMix"></div>
-        <div data-k="fxFb"></div>
-        <div data-k="fxP1"></div>
-        <div data-k="fxP2"></div>
-      </div>
-      <h3>Reverb</h3>
-      <div class="row">
-        <div data-k="rvMix"></div>
-        <div data-k="rvDecay"></div>
-        <div data-k="rvShimmer"></div>
-        <div data-k="rvMod"></div>
-      </div>
-      <div class="row">
-        <div class="field"><span>Shimmer pitch</span><div data-s="rvPitch"></div></div>
-        <div class="field"><span>Pitch 2</span><div data-s="rvPitch2"></div></div>
-        <div data-k="rvColor"></div>
-        <div data-k="rvTone"></div>
-      </div>
-      <h3>Sends</h3>
-      <div class="row">
-        <div data-k="tSendFx"></div>
-        <div data-k="tSendRv"></div>
-        <div data-k="lSendFx"></div>
-        <div data-k="lSendRv"></div>
-      </div>
-    </section>
-
-    <!-- PLAY -->
-    <section class="panel play" aria-labelledby="h-play">
-      <h2 id="h-play">Play</h2>
-      <div class="row">
-        <div class="field"><span>Keyboard</span><div data-c="kbMode"></div></div>
-        <button type="button" id="setsplit" class="small">Set split: tap a key</button>
-      </div>
-      <div class="row">
-        <div data-k="splitNote"></div>
-        <div data-k="flavor"></div>
-        <div data-k="bpm"></div>
-        <div data-k="master"></div>
-      </div>
-      <h3>Arp / sequencer</h3>
-      <div class="row">
-        <div class="field"><span>Mode</span><div data-c="asMode"></div></div>
-        <div class="field"><span>Plays</span><div data-c="asTarget"></div></div>
-      </div>
-      <div class="row">
-        <div class="field"><span>Rate</span><div data-s="asRate"></div></div>
-        <div data-k="asGate"></div>
-        <div data-k="asSwing"></div>
-        <div data-k="asPattern"></div>
-        <div class="pattern" id="pattern" aria-hidden="true"></div>
-      </div>
-      <div class="row" data-as="1">
-        <div class="field"><span>Direction</span><div data-s="arpDir"></div></div>
-        <div data-k="arpOct"></div>
-      </div>
-      <div data-as="2">
-        <div class="row">
-          <div class="field"><span>Direction</span><div data-s="seqDir"></div></div>
-          <div class="field"><span>Scale</span><div data-s="seqScale"></div></div>
-          <div data-k="seqLen"></div>
-        </div>
-        <div class="steps" id="steps" role="grid" aria-label="Sequencer steps"></div>
-        <div class="row stepedit">
-          <span id="stepinfo">Step 1</span>
-          <button type="button" id="sdown" aria-label="Step pitch down">−</button>
-          <button type="button" id="sup" aria-label="Step pitch up">+</button>
-          <button type="button" id="srest">Rest</button>
-          <label class="vel">Vel <input type="range" id="svel" min="0.05" max="1" step="0.05"></label>
-          <button type="button" id="srec" aria-pressed="false">● Rec</button>
-          <button type="button" id="sclear">Clear</button>
-        </div>
+      <div class="fxcols">
+        <fieldset><legend>FX1 · Effect</legend>
+          <div data-s="fxType"></div>
+          <div class="row"><div class="pair"><div data-k="fxMix"></div><div data-k="fxP2" data-mini></div></div></div>
+          <div class="row"><div class="pair"><div data-k="fxP1"></div><div data-k="fxFb" data-mini></div></div></div>
+        </fieldset>
+        <fieldset><legend>FX2 · Shimmer</legend>
+          <div class="row"><div class="pair"><div data-k="rvShimmer"></div><div class="minisel"><span>Mode</span><div data-s="rvShMode"></div></div></div></div>
+          <div class="row"><div class="pair"><div data-k="rvPitch"></div><div data-k="rvPitch2" data-mini></div></div></div>
+          <div data-c="rvStep"></div>
+          <p class="hint" id="rvhint" hidden>Turn up the reverb: the shimmer runs inside it.</p>
+        </fieldset>
+        <fieldset><legend>FX2 · Reverb</legend>
+          <div class="row"><div class="pair"><div data-k="rvMix"></div><div data-k="rvMod" data-mini></div></div></div>
+          <div class="row"><div class="pair"><div data-k="rvDecay"></div><div data-k="rvColor" data-mini></div></div></div>
+          <div class="row"><div data-k="rvTone" data-mini></div></div>
+        </fieldset>
       </div>
     </section>
   </main>
 
+  <!-- PLAY / ARP / SEQ strip -->
+  <section class="strip" aria-labelledby="h-play">
+    <h2 id="h-play" class="vh">Play and arpeggiator</h2>
+    <div class="grp">
+      <span class="lab">Keys</span>
+      <div data-c="kbMode"></div>
+      <button type="button" id="setsplit" class="sm">Set split: tap a key</button>
+      <div data-k="splitNote" data-mini></div>
+    </div>
+    <div class="grp">
+      <button type="button" id="play" class="play-btn" title="Hold to play the note; holding it also drives the arp or sequencer">▶ Play</button>
+      <select id="playnote" aria-label="Play button note"></select>
+      <div class="seg" id="playto" role="group" aria-label="Play button target"></div>
+      <label class="chk"><input type="checkbox" id="playocts"> Octs</label>
+    </div>
+    <div class="grp">
+      <span class="lab">Arp/Seq</span>
+      <div data-c="asMode"></div>
+      <div data-c="tAs"></div>
+      <div data-c="lAs"></div>
+    </div>
+    <div class="grp">
+      <div data-k="bpm" data-mini></div>
+      <div class="minisel"><span>Step</span><div data-s="asRate"></div></div>
+      <div data-k="asGate" data-mini></div>
+      <div data-k="asSwing" data-mini></div>
+      <div data-k="asPattern" data-mini></div>
+      <div class="pattern" id="pattern" aria-hidden="true"></div>
+    </div>
+    <div class="grp" data-as="1">
+      <div class="minisel"><span>Direction</span><div data-s="arpDir"></div></div>
+      <div data-k="arpOct" data-mini></div>
+      <div data-k="asReset" data-mini></div>
+    </div>
+    <div class="grp" data-as="2">
+      <div class="minisel"><span>Direction</span><div data-s="seqDir"></div></div>
+      <div class="minisel"><span>Reset</span><div data-s="seqReset"></div></div>
+      <div class="minisel"><span>Scale</span><div data-s="seqScale"></div></div>
+      <div class="minisel"><span>Root</span><div data-s="seqRoot"></div></div>
+      <div data-k="seqLen" data-mini></div>
+      <button type="button" id="seqedit" class="sm" aria-expanded="false" aria-controls="seqdrawer">Editor</button>
+    </div>
+  </section>
+
+  <section class="seqdrawer" id="seqdrawer" hidden aria-label="Step sequencer editor">
+    <div class="seqtools">
+      <button type="button" id="srec" aria-pressed="false">● Rec</button>
+      <button type="button" id="srest">Rest</button>
+      <button type="button" id="sclear">Clear</button>
+      <span class="lab" id="stepinfo">Step 1</span>
+      <span class="lab tip">Drag a bar to set pitch or velocity, across steps to paint. Click a step number for a rest. Keys: ←/→ step, ↑/↓ pitch, Alt+↑/↓ velocity.</span>
+    </div>
+    <div class="lanes" id="lanes" role="grid" aria-label="Sequencer steps" tabindex="0">
+      <div class="lane nums" id="lnums"></div>
+      <div class="lane pitch" id="lpitch"></div>
+      <div class="lane vel" id="lvel"></div>
+    </div>
+  </section>
+
   <footer class="kbd">
     <div class="wheels">
-      <label>Bend<input type="range" id="pb" min="-1" max="1" step="0.01" value="0" orient="vertical"></label>
-      <label>Mod<input type="range" id="mw" min="0" max="1" step="0.01" value="0" orient="vertical"></label>
+      <label>Bend<input type="range" id="pb" min="-1" max="1" step="0.01" value="0"></label>
+      <label>Mod<input type="range" id="mw" min="0" max="1" step="0.01" value="0"></label>
     </div>
     <div class="keys" id="keys" aria-label="On-screen keyboard"></div>
     <div class="oct">
@@ -199,7 +239,85 @@
       <button type="button" id="octup" aria-label="Octave up">+</button>
     </div>
   </footer>
-  <p class="help">Computer keys: <kbd>A</kbd>–<kbd>;</kbd> play, <kbd>W E T Y U O P</kbd> sharps, <kbd>Z</kbd>/<kbd>X</kbd> octave. Drag knobs up/down (Shift = fine), double-click to reset, right-click to MIDI-learn a CC. Mod wheel = CC1, sustain = CC64.</p>
+  <div class="infobar">
+    <span id="info" aria-live="polite">Point at a control to see what it does.</span>
+    <span class="chip" id="keychip" title="Computer keys A–; play notes, W E T Y U O P are sharps, Z/X change octave">⌨ keys active</span>
+    <button type="button" class="sm" id="helpBtn" aria-label="Help">?</button>
+  </div>
+
+  <!-- sheets -->
+  <dialog id="browser" class="sheet wide" aria-label="Preset browser">
+    <form method="dialog" class="sh-head"><h2>Presets</h2><button aria-label="Close">✕</button></form>
+    <input type="search" id="psearch" placeholder="Search presets" aria-label="Search presets">
+    <div class="chips" id="pcats" role="group" aria-label="Category filter"></div>
+    <ol class="plist" id="plist"></ol>
+  </dialog>
+
+  <dialog id="saveSheet" class="sheet" aria-label="Save preset">
+    <div class="sh-head"><h2>Save preset</h2></div>
+    <form id="saveForm" class="form">
+      <label>Name <input id="sname" maxlength="24" required></label>
+      <label>Slot <select id="sslot"></select></label>
+      <label>Category <select id="scat"></select></label>
+      <p class="warn" id="swarn" hidden>This replaces the preset in that slot. It can't be undone.</p>
+      <div class="acts"><button type="button" id="scancel">Cancel</button><button type="submit" class="primary">Save</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="texDetails" class="sheet" aria-label="Texture details">
+    <form method="dialog" class="sh-head"><h2>Texture details</h2><button aria-label="Close">✕</button></form>
+    <div class="form details" data-eng="t"></div>
+  </dialog>
+  <dialog id="linDetails" class="sheet" aria-label="Lines details">
+    <form method="dialog" class="sh-head"><h2>Lines details</h2><button aria-label="Close">✕</button></form>
+    <div class="form details" data-eng="l"></div>
+  </dialog>
+
+  <dialog id="settings" class="sheet wide" aria-label="Settings">
+    <form method="dialog" class="sh-head"><h2>Settings</h2><button aria-label="Close">✕</button></form>
+    <div class="setgrid">
+      <fieldset><legend>MIDI in</legend>
+        <div class="field"><span>Texture channel</span><div data-s="tCh"></div></div>
+        <div class="field"><span>Lines channel</span><div data-s="lCh"></div></div>
+        <div class="field"><span>Tempo</span><div data-c="syncExt"></div></div>
+        <p class="hint" id="clockinfo"></p>
+      </fieldset>
+      <fieldset><legend>MIDI out</legend>
+        <div class="field"><span>Send arp/seq notes</span><div data-c="asOut"></div></div>
+        <div class="field"><span>Output port</span><select id="outport" aria-label="MIDI output port"><option value="">None</option></select></div>
+        <div class="field"><span>Send channel</span><div data-s="outCh"></div></div>
+      </fieldset>
+      <fieldset><legend>MPE</legend>
+        <div class="field"><span>Status</span><div data-c="mpe"></div></div>
+        <div class="field"><span>Zones</span><div data-c="mpeZones"></div></div>
+        <div class="row"><div data-k="mpeMax" data-mini></div><div data-k="mpeLower" data-mini></div></div>
+        <p class="hint">Per-note bend is ±48 semitones. Pressure works as aftertouch and Y (CC74) as the mod wheel. With two zones, the lower zone plays Texture and the upper zone plays Lines.</p>
+      </fieldset>
+      <fieldset><legend>Pitch and display</legend>
+        <div class="row"><div data-k="tune"></div></div>
+        <div class="field"><span>Theme</span><div data-c="theme"></div></div>
+      </fieldset>
+      <fieldset class="span"><legend>CC mappings</legend>
+        <ul class="maps" id="maps"></ul>
+      </fieldset>
+      <fieldset class="span"><legend>MIDI monitor</legend>
+        <label class="chk"><input type="checkbox" id="monOn"> Show incoming messages</label>
+        <pre class="monitor" id="monitor"></pre>
+      </fieldset>
+      <div class="span acts"><button type="button" id="resetSettings">Reset all settings…</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="help" class="sheet" aria-label="Help">
+    <form method="dialog" class="sh-head"><h2>Playing and editing</h2><button aria-label="Close">✕</button></form>
+    <ul class="helplist">
+      <li><b>Notes.</b> Computer keys <kbd>A</kbd>–<kbd>;</kbd> play, <kbd>W E T Y U O P</kbd> are the sharps, and <kbd>Z</kbd>/<kbd>X</kbd> change octave. On the on-screen keys, lower down plays harder. MIDI keyboards work in browsers with Web MIDI (Chrome, Edge, and Firefox after you allow it).</li>
+      <li><b>Knobs.</b> Drag up or down (hold Shift for fine steps), scroll, or focus one and use the arrow keys, Page Up/Down and Home/End. Double-click resets it. Click the value, or press Enter, to type a number.</li>
+      <li><b>Small knobs</b> beside a big one are its second function. On a hardware panel these sit behind a Shift button.</li>
+      <li><b>MIDI learn.</b> Press Learn, click a control, then move a knob on your controller. Right-clicking a control does the same.</li>
+      <li><b>Arp and sequencer</b> run only while keys are held. The Play button holds a note for you.</li>
+    </ul>
+  </dialog>
 
   <script src="app.js"></script>
 </body>
