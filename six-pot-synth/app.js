@@ -84,15 +84,14 @@
   el('path', { d: hexPath(50.2, 8), fill: 'url(#mask)', stroke: '#2a1546', 'stroke-width': .4 }, boardG);
   el('path', { d: hexPath(48.6, 7), fill: 'none', stroke: '#6a44a2', 'stroke-width': .25, opacity: .55 }, svg);
 
-  // Faint inner hexagon, a nod to the golden hexagons on the case roof.
-  el('path', { d: hexPath(29.4, 3), fill: 'none', stroke: '#b893ff', 'stroke-width': .25, opacity: .16 }, svg);
-  el('path', { d: hexPath(18.2, 2), fill: 'none', stroke: '#b893ff', 'stroke-width': .25, opacity: .1, transform: 'rotate(30)' }, svg);
+  // The board's B.SilkS artwork (bee and honeycomb lines), exported from KiCad by tools/export_silk.py.
+  el('image', { href: 'silk.svg', x: -50.2, y: -43.5, width: 100.4, height: 87, class: 'art' }, svg);
 
   // H1 mounting hole and board text.
   el('circle', { cx: 0, cy: 0, r: 3.1, fill: 'url(#hal)' }, svg);
   el('circle', { cx: 0, cy: 0, r: 1.6, fill: '#0d0b11' }, svg);
-  text('six-pot-synth', 0, 9.5, 2.6, 0, svg);
-  text('Rev A', 0, 13, 1.9, 0, svg).setAttribute('opacity', '.8');
+  text('six-pot-synth', 0, -30.6, 2.2, 0, svg);
+  text('Rev A', 0, -28.1, 1.5, 0, svg);
 
   // Bottom edge: J1 headphone jack, J2 USB-C, the red power LED D4 and the green charge LED D3.
   const io = el('g', {}, svg);

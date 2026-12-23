@@ -38,8 +38,9 @@ body {
 .hint.gone { opacity: 0; }
 
 /* svg parts */
-.silk { fill: #f4efe4; font-family: var(--f-sans); font-weight: 700; letter-spacing: .04em; }
+.silk { fill: #f4efe4; paint-order: stroke; stroke: #43246f; stroke-width: .55; stroke-linejoin: round; font-family: var(--f-sans); font-weight: 700; letter-spacing: .04em; }
 .silk-line { stroke: #f4efe4; fill: none; stroke-width: .3; }
+.art { pointer-events: none; opacity: .9; }
 .wheel { cursor: grab; outline: none; }
 .wheel:active { cursor: grabbing; }
 .wheel:focus-visible .ring { stroke: var(--accent); stroke-width: .9; }
