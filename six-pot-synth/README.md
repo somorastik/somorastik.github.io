@@ -78,5 +78,7 @@ Plain HTML, CSS and JavaScript with no build step and no dependencies.
 | `app.js` | board drawing, controls, scope, storage and audio set-up |
 | `synth-worklet.js` | the circuit model, as an AudioWorklet (also loaded on the page for the readouts) |
 | `icon.svg` | tab icon |
+| `silk.svg` | the board's back-silkscreen artwork (bee and honeycomb lines), drawn under the controls |
+| `tools/export_silk.py` | regenerates `silk.svg` from the KiCad board: `python3 tools/export_silk.py <six-pot-synth.kicad_pcb> silk.svg` |
 
 Original design and code.
