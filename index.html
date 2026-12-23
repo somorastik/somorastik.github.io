@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>somorastik</title>
-<meta name="description" content="Browser instruments and projects: the LubkaM1 drum synth, a six-pad granular sampler, the Squelchbox acid groovebox, the Six-Pot Synth analog synth model, the Disclosure alien sound synthesizer, the cool-whip-clone pad synth, Great Chess and a Playwright testing demo.">
+<meta name="description" content="Browser instruments and projects: the LubkaM1 drum synth, the Squelchbox acid groovebox, the Six-Pot Synth analog synth model, the Disclosure alien sound synthesizer, the cool-whip-clone pad synth and Great Chess.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f2a37'/%3E%3Crect x='7' y='15' width='4' height='10' rx='1' fill='%23f2b134'/%3E%3Crect x='14' y='8' width='4' height='17' rx='1' fill='%23e8edf2'/%3E%3Crect x='21' y='12' width='4' height='13' rx='1' fill='%23f2b134'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,10 +150,6 @@ iframe { width: 100%; height: 100%; border: 0; display: block; background: var(-
       short: 'Six-voice drum synth',
       desc: 'A six-voice digital drum synth with a 64-step sequencer, FX bus and kit morphing. Its engine is a study port of open-source drum-synth firmware, and it opens .SND kit and .PAT pattern files.',
       icon: '<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="6" width="21" height="16" rx="2.5"/><circle cx="9" cy="12" r="2.4"/><circle cx="16" cy="12" r="2.4"/><path d="M7 18h2M11.5 18h2M16 18h2M20.5 18h0" stroke-linecap="round"/></g>' },
-    { id: 'p6-sampler', group: 'instruments', name: 'Six-Pad Sampler', kind: 'Instrument · granular sampler',
-      short: 'Roland P-6 study',
-      desc: 'A clean-room study of the Roland P-6 workflow: six pads, a granular engine, effects and patterns. It loads your own P-6 backup files. Unofficial and not affiliated with Roland.',
-      icon: '<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="21" height="18" rx="2.5"/><rect x="7" y="13.5" width="4" height="4" rx="1"/><rect x="12" y="13.5" width="4" height="4" rx="1"/><rect x="17" y="13.5" width="4" height="4" rx="1"/><path d="M7 9.5h14" stroke-linecap="round"/></g>' },
     { id: 'squelchbox', group: 'instruments', name: 'Squelchbox', kind: 'Instrument · acid groovebox',
       short: 'Acid groovebox',
       desc: 'A 16-step acid groovebox: kick, hats, bass and a squelchy acid synth with accents and slides, plus overdrive, delay and reverb. It exports the loop as a WAV, and a smiley melts while it plays.',
@@ -174,10 +170,6 @@ iframe { width: 100%; height: 100%; border: 0; display: block; background: var(-
       short: "Timur's chess",
       desc: "Tamerlane's chess on the 11 × 10 board with citadels, played against the computer in 2D or 3D, with a tutorial and the full rules.",
       icon: '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M9 23h10M10 20h8l-1-6h-6z"/><path d="M11 14c-1.5-1.5-1.2-4.6 1-5.6 1-.5 2-.4 2-.4s1-.1 2 .4c2.2 1 2.5 4.1 1 5.6"/><path d="M14 4v4M12.3 5.6h3.4" stroke-linecap="round"/></g>' },
-    { id: 'playwright-demo', group: 'projects', name: 'Playwright Demo', kind: 'QA · end-to-end testing',
-      short: 'Task list with Playwright tests',
-      desc: 'A small task list app with an end-to-end Playwright suite that runs in Chromium, Firefox, WebKit and a phone viewport on every push. The source branch explains the whole test setup step by step.',
-      icon: '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="19" height="19" rx="2.5"/><path d="M8 10l1.6 1.6L12.5 8.6M8 17.4l1.6 1.6 2.9-3"/><path d="M15.5 10.4h4M15.5 17.8h4"/></g>' },
   ];
   const $ = (s) => document.querySelector(s);
   const groups = { instruments: $('#g-instruments'), projects: $('#g-projects') };
