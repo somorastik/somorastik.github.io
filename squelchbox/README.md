@@ -26,7 +26,7 @@ An acid groovebox in the browser: a 16-step sequencer with kick, hats, bass and 
 
 ## Files
 
-This branch holds the app itself; the site's `main` branch copies it into `squelchbox/` whenever this branch changes. Plain HTML, CSS and JavaScript with no build step and no dependencies.
+This folder holds the app itself; a push to the site's `main` branch publishes it. Plain HTML, CSS and JavaScript with no build step and no dependencies.
 
 | File | Contents |
 |---|---|

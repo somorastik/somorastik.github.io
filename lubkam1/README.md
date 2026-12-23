@@ -36,7 +36,7 @@ Envelopes, LFOs and modulation update once per 64-sample block, as in the firmwa
 
 ```sh
 python3 tools/starter.py data
-python3 tools/build.py . . --public --repo https://github.com/somorastik/somorastik.github.io/tree/lubkam1
+python3 tools/build.py . . --public --repo https://github.com/somorastik/somorastik.github.io/tree/main/lubkam1
 ```
 
 To rebuild `data/meta.json` and `data/tables.json` from the firmware:

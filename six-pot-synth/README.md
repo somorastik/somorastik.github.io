@@ -68,7 +68,7 @@ between chips), and CD4046 tuning nonlinearity.
 
 ## Files
 
-This branch holds the app itself; the site's `main` branch copies it into `six-pot-synth/` whenever this branch changes.
+This folder holds the app itself; a push to the site's `main` branch publishes it.
 Plain HTML, CSS and JavaScript with no build step and no dependencies.
 
 | File | Contents |

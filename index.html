@@ -120,7 +120,7 @@ iframe { width: 100%; height: 100%; border: 0; display: block; background: var(-
       <div class="group" id="g-instruments"><h2>Instruments</h2></div>
       <div class="group" id="g-projects"><h2>Projects</h2></div>
     </nav>
-    <div class="side-foot">Source: <a href="https://github.com/somorastik/somorastik.github.io">GitHub repository</a>. Each project lives in its own branch.</div>
+    <div class="side-foot">Source: <a href="https://github.com/somorastik/somorastik.github.io">GitHub repository</a>. Each project is a folder in it.</div>
   </aside>
 
   <main>
@@ -134,7 +134,7 @@ iframe { width: 100%; height: 100%; border: 0; display: block; background: var(-
     <section class="view viewer" id="v-viewer" hidden>
       <div class="bar">
         <div class="title"><b id="vt"></b><span id="vs"></span></div>
-        <a class="btn" id="v-src" href="#" rel="noopener">Source branch</a>
+        <a class="btn" id="v-src" href="#" rel="noopener">Source</a>
         <a class="btn" id="v-open" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
       </div>
       <iframe id="frame" title="Project" allow="autoplay; fullscreen; clipboard-write" src="about:blank"></iframe>
@@ -144,7 +144,7 @@ iframe { width: 100%; height: 100%; border: 0; display: block; background: var(-
 <script>
 (function () {
   'use strict';
-  const REPO = 'https://github.com/somorastik/somorastik.github.io/tree/';
+  const REPO = 'https://github.com/somorastik/somorastik.github.io/tree/main/';
   const PROJECTS = [
     { id: 'lubkam1', group: 'instruments', name: 'LubkaM1', kind: 'Instrument · drum synth',
       short: 'Six-voice drum synth',

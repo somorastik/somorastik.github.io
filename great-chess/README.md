@@ -4,4 +4,4 @@ Tamerlane's chess (Timur's "great chess") in the browser: the 11 × 10 board wit
 
 **Play it:** https://somorastik.github.io/great-chess/
 
-This branch holds the page itself (`index.html`, one self-contained file). The site's `main` branch copies it into `great-chess/` whenever this branch changes.
+This folder holds the page itself (`index.html`, one self-contained file); a push to the site's `main` branch publishes it.

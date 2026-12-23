@@ -11,7 +11,7 @@ A small task list web app, plus an end-to-end test suite for it written with [Pl
 ## Contents
 
 1. [What the app does](#what-the-app-does)
-2. [Files in this branch](#files-in-this-branch)
+2. [Files in this folder](#files-in-this-folder)
 3. [Running it yourself](#running-it-yourself)
 4. [How the test setup works](#how-the-test-setup-works)
    - [The pieces](#the-pieces)
@@ -40,7 +40,7 @@ A small task list web app, plus an end-to-end test suite for it written with [Pl
 
 The app is plain HTML, CSS and JavaScript with no framework and no build step: `index.html`, `app.css` and `app.js`.
 
-## Files in this branch
+## Files in this folder
 
 ```
 .
@@ -51,12 +51,11 @@ The app is plain HTML, CSS and JavaScript with no framework and no build step: `
 ├── package.json               the one dependency (@playwright/test) and the npm scripts
 ├── package-lock.json          exact dependency versions, so every machine installs the same thing
 ├── playwright.config.js       how Playwright runs: browsers, web server, reports, retries
-├── tests/
-│   └── tasks.spec.js          the tests
-└── .github/workflows/
-    ├── playwright.yml         runs the tests on GitHub Actions
-    └── sync-to-site.yml       copies this branch onto the site (see the last section)
+└── tests/
+    └── tasks.spec.js          the tests
 ```
+
+The workflow that runs the tests on GitHub Actions is in the repository root, at `.github/workflows/playwright-demo.yml` (GitHub only reads workflows from there).
 
 Folders Playwright creates while it runs are listed in `.gitignore` and never committed: `node_modules/`, `test-results/` (screenshots and traces of failures) and `playwright-report/` (the HTML report).
 
@@ -65,8 +64,8 @@ Folders Playwright creates while it runs are listed in `.gitignore` and never co
 You need [Node.js](https://nodejs.org/) 20 or newer (Playwright 1.65 requires it).
 
 ```bash
-git clone --branch playwright-demo https://github.com/somorastik/somorastik.github.io.git playwright-demo
-cd playwright-demo
+git clone https://github.com/somorastik/somorastik.github.io.git
+cd somorastik.github.io/playwright-demo
 npm ci                              # installs @playwright/test, exactly as pinned in package-lock.json
 npx playwright install --with-deps  # downloads Chromium, Firefox and WebKit, plus the system libraries they need
 ```
@@ -224,9 +223,9 @@ Every test gets a new **browser context**: a private, empty profile with its own
 
 ## Continuous integration
 
-`.github/workflows/playwright.yml` runs the suite on GitHub Actions on every push and pull request to this branch, and on demand from the **Actions** tab (**Run workflow**). The job:
+`.github/workflows/playwright-demo.yml` (in the repository root) runs the suite on GitHub Actions on every push and pull request that changes `playwright-demo/`, and on demand from the **Actions** tab (**Run workflow**). The job:
 
-1. checks out the branch;
+1. checks out the repository and works in `playwright-demo/`;
 2. sets up Node.js 22, caching npm's downloads between runs;
 3. runs `npm ci`, a clean install of exactly the versions in `package-lock.json`;
 4. runs `npx playwright install --with-deps` to get all three browsers and their Linux libraries;
@@ -259,6 +258,6 @@ The first run of the suite failed on two mistakes, both common enough to be wort
 
 ## How this fits into the site
 
-[somorastik.github.io](https://somorastik.github.io/) is served by GitHub Pages from the `main` branch, and every project there lives in its own branch. This branch's copy of `sync-to-site.yml` runs on every push here: it copies this branch into the `playwright-demo/` folder on `main` (leaving out `.github/`) and asks GitHub Pages to rebuild. To change the app or the tests, work in this branch, not in `main`'s `playwright-demo/` folder, because the next sync overwrites that folder.
+[somorastik.github.io](https://somorastik.github.io/) is served by GitHub Pages from the `main` branch, and every project there is a folder on `main`. This one is `playwright-demo/`: change the app or the tests here, and a push to `main` publishes them.
 
-The copied folder also contains the test files, `package.json` and `serve.js`. They're harmless on the live site, and they let you see the tests next to the app they test.
+The folder also contains the test files, `package.json` and `serve.js`. They're harmless on the live site, and they let you see the tests next to the app they test.
