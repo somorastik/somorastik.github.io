@@ -1,0 +1,9 @@
+{
+  "name": "Sync zap",
+  "category": "Electromagnetic",
+  "description": "Saw osc 2 hard-synced to osc 1; its ratio sweeps 1 to 12 for a tearing laser sweep.",
+  "engine": "oscillatory",
+  "seconds": 4,
+  "params": { "pitch": 140, "o1_level": 0.0, "o2_level": 1.0, "o2_wave": 2, "sync_2": 1, "sub_level": 0.35, "master": 0.9 },
+  "ramps": { "o2_ratio": [1.0, 12.0] }
+}

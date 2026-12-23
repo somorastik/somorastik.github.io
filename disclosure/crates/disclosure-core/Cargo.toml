@@ -1,0 +1,15 @@
+[package]
+name = "disclosure-core"
+version = "0.1.0"
+edition = "2021"
+description = "Fixed-point, no_std DSP core shared by the desktop app and the ESP32-C3 build"
+
+[features]
+default = []
+# Host-only helpers (float conversion of parameter values). Never enabled on the ESP32-C3.
+std = []
+
+[dependencies]
+
+[dev-dependencies]
+disclosure-core = { path = ".", features = ["std"] }
