@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Community Synth</title>
+  <meta name="description" content="Design a synthesizer together: sign in, take a short assessment (including a patch puzzle), then add the features you want. Every input updates the community's synth definition, weighted by experience.">
+  <meta name="theme-color" content="#101418">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="28" height="28"><b>Community Synth</b></a>
+    <div class="who" id="who" hidden>
+      <button class="chip-user" id="user-btn" type="button" aria-haspopup="menu" aria-expanded="false">
+        <img id="user-avatar" alt="" width="28" height="28" hidden><span id="user-name"></span>
+      </button>
+      <div class="menu" id="user-menu" role="menu" hidden>
+        <button type="button" role="menuitem" id="m-signout">Sign out</button>
+        <a role="menuitem" href="privacy.html">Privacy</a>
+        <button type="button" role="menuitem" id="m-delete" class="danger">Delete my data</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="banner" id="preview-banner" hidden>
+    <b>Preview mode.</b> The sign-in service isn't connected yet, so everything stays in this browser and no AI runs.
+  </div>
+
+  <main id="main">
+    <!-- Welcome -->
+    <section class="screen" id="s-welcome" hidden>
+      <div class="hero">
+        <h1>Design a synth together</h1>
+        <p>Sign in, answer seven quick questions, then describe the features you want. Every input changes the community's synth. Experienced members' input counts more, but everyone's counts.</p>
+      </div>
+      <div class="signin" id="signin">
+        <button class="sso google" type="button" data-provider="google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.9-5.5 3.9-3.3 0-6-2.7-6-6.1S8.7 5.9 12 5.9c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.4 14.6 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"/></svg>Continue with Google</button>
+        <button class="sso facebook" type="button" data-provider="facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>Continue with Facebook</button>
+        <button class="sso linkedin" type="button" data-provider="linkedin_oidc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 2H3.6C2.7 2 2 2.7 2 3.6v16.8c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6V3.6c0-.9-.7-1.6-1.6-1.6zM8 19H5V9.5h3V19zM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.7 13 12.7 14.3V19h-3V9.5h2.8v1.3h.1c.4-.7 1.4-1.5 2.9-1.5 3 0 3.6 2 3.6 4.6V19z"/></svg>Continue with LinkedIn</button>
+        <p class="fine">We store your name, email, sign-in provider, answers and submissions. <a href="privacy.html">Privacy</a>.</p>
+      </div>
+      <section class="card final-card" aria-labelledby="final-h-w">
+        <h2 id="final-h-w">The synth so far</h2>
+        <div class="def" data-final></div>
+      </section>
+    </section>
+
+    <!-- Assessment -->
+    <section class="screen" id="s-quiz" hidden>
+      <div class="progress" aria-hidden="true"><span id="q-bar"></span></div>
+      <p class="step" id="q-step"></p>
+      <form class="q" id="q-form" novalidate>
+        <h1 id="q-title"></h1>
+        <p class="hint" id="q-hint"></p>
+        <div id="q-body"></div>
+        <p class="err" id="q-err" role="alert"></p>
+        <div class="nav">
+          <button class="btn" type="button" id="q-back">Back</button>
+          <button class="btn primary" type="submit" id="q-next">Next</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Result -->
+    <section class="screen" id="s-result" hidden>
+      <div class="card result">
+        <p class="kicker">Your profile</p>
+        <h1 id="r-profile"></h1>
+        <div class="gauge"><span id="r-gauge"></span></div>
+        <p class="score"><b id="r-score"></b>/100 · your input counts <b id="r-weight"></b>×</p>
+        <ul class="parts" id="r-parts"></ul>
+        <h2>Your patch</h2>
+        <canvas id="r-scope" width="640" height="200" aria-label="Oscilloscope view of your patch"></canvas>
+        <p id="r-patch"></p>
+        <button class="btn primary wide" type="button" id="r-go">Add your ideas</button>
+      </div>
+    </section>
+
+    <!-- Studio -->
+    <section class="screen" id="s-studio" hidden>
+      <section class="card compose" aria-labelledby="c-h">
+        <h1 id="c-h">What should the synth have?</h1>
+        <p class="hint">Tap a tag to add it, or drag it into the box. Write anything else in your own words.</p>
+        <div class="tags" id="tags"></div>
+        <label class="lbl" for="c-text">Your description</label>
+        <textarea id="c-text" rows="6" maxlength="2000" placeholder="e.g. A warm mono bass synth with [Ladder low-pass], a big glide knob and one LFO per knob…"></textarea>
+        <div class="count"><span id="c-count">0</span>/2000</div>
+        <div class="img-in">
+          <label class="btn" for="c-img">Add an image</label>
+          <input type="file" id="c-img" accept="image/*" hidden>
+          <span class="hint">A sketch, a photo or a synth you like.</span>
+          <figure id="c-preview" hidden><img alt="Your image" id="c-preview-img"><button type="button" class="x" id="c-img-clear" aria-label="Remove image">×</button></figure>
+        </div>
+        <p class="err" id="c-err" role="alert"></p>
+        <button class="btn primary wide" type="button" id="c-send">Send to the synth</button>
+        <p class="status" id="c-status" role="status"></p>
+      </section>
+
+      <section class="card" aria-labelledby="mine-h">
+        <h2 id="mine-h">Your synth</h2>
+        <p class="hint" id="mine-empty">Your definition appears here after your first submission.</p>
+        <div class="def" id="mine"></div>
+        <details class="history" id="history" hidden><summary>Earlier submissions</summary><ol id="history-list"></ol></details>
+      </section>
+
+      <section class="card final-card" aria-labelledby="final-h-s">
+        <h2 id="final-h-s">The community synth</h2>
+        <div class="def" data-final></div>
+      </section>
+    </section>
+
+    <section class="screen" id="s-loading"><p class="hint">Loading…</p></section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Supabase CLI settings for deploying this folder's migrations and Edge Functions.
+project_id = "community-synth"
+
+# The functions check the caller's token themselves (and answer CORS preflight requests, which carry none).
+[functions.submit-assessment]
+verify_jwt = false
+
+[functions.process-submission]
+verify_jwt = false
+
+[functions.delete-me]
+verify_jwt = false
